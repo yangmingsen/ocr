@@ -1,0 +1,33 @@
+server:
+  port: 8010
+
+spring:
+  application:
+    name: ocr-server
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  jackson:
+    time-zone: GMT+8
+
+# mica-ppocr 配置
+# 模型默认放在 jar 同级的 models 目录，便于不重新打包即可替换模型档次
+mica:
+  ai:
+    ppocr:
+      enabled: true
+      # 使用相对路径：从 jar 运行目录开始找。默认 tiny（速度快，约 0.1s/张）；
+      # 追求更高精度可把下面 3 个路径中的 tiny 改成 small
+      det-model-path: ./models/ppocr-v6/tiny/det.onnx
+      rec-model-path: ./models/ppocr-v6/tiny/rec.onnx
+      rec-char-dict-path: ./models/ppocr-v6/tiny/dict.txt
+      # 推理线程数：设为 CPU 物理核数；默认单线程保证结果确定性
+      intra-op-num-threads: 1
+      inter-op-num-threads: 1
+      # rec 批处理大小
+      rec-batch-size: 6
+
+logging:
+  level:
+    top.yms.ocr: INFO

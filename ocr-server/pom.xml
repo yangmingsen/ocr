@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>top.yms.ocr</groupId>
+        <artifactId>ocr</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>ocr-server</artifactId>
+    <packaging>jar</packaging>
+    <name>ocr-server</name>
+    <description>OCR 图文识别服务（Spring Boot 3 + mica-ppocr）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- mica-ppocr Starter：PP-OCRv6 中文识别，含 10 类证件结构化解析 -->
+        <dependency>
+            <groupId>net.dreamlu</groupId>
+            <artifactId>mica-ppocr-spring-boot-starter</artifactId>
+            <version>${mica.ppocr.version}</version>
+        </dependency>
+
+        <!-- core 的 slf4j-api 为 provided，starter 场景下需显式声明（SpringBoot3 自带 2.x） -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>ocr-server</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
